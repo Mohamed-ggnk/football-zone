@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football Zone — Quiz · Sondage · Culture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #1a7a3c;
+      --green-light: #24a855;
+      --green-dark: #0d5a28;
+      --gold: #f0b429;
+      --gold-dark: #c9920a;
+      --bg: #0c1510;
+      --surface: #111d14;
+      --surface2: #172019;
+      --border: rgba(255,255,255,0.08);
+      --border2: rgba(255,255,255,0.14);
+      --text: #e8f0e9;
+      --text-muted: rgba(232,240,233,0.5);
+      --text-dim: rgba(232,240,233,0.3);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--green-dark);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.6);
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: stretch;
+      gap: 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 1rem 0;
+      flex-shrink: 0;
+    }
+
+    .logo-ball {
+      width: 36px;
+      height: 36px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .logo h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .logo p {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 0;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    nav button {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      font-size: 1rem;
+      padding: 0 1.5rem;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      border-top: 3px solid transparent;
+      color: rgba(255,255,255,0.55);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav button:hover { color: white; background: rgba(255,255,255,0.05); }
+    nav button.active { color: var(--gold); border-bottom-color: var(--gold); background: rgba(240,180,41,0.07); }
+
+    nav .nav-icon { font-size: 1rem; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(160deg, #0d5a28 0%, #1a7a3c 40%, #0f3a1e 100%);
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,255,255,0.03) 59px, rgba(255,255,255,0.03) 61px),
+        repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,0.03) 59px, rgba(255,255,255,0.03) 61px);
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(240,180,41,0.15);
+      border: 1px solid rgba(240,180,41,0.3);
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      letter-spacing: 2px;
+      line-height: 1;
+      margin-bottom: 1rem;
+      color: white;
+    }
+
+    .hero h2 span { color: var(--gold); }
+
+    .hero p { color: rgba(255,255,255,0.6); font-size: 1rem; max-width: 400px; margin: 0 auto 2rem; }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0d1a0e;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      font-size: 1rem;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover { background: #ffca40; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      font-size: 1rem;
+      padding: 0.75rem 2rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: white; background: rgba(255,255,255,0.05); }
+
+    /* ─── MAIN ─── */
+    .main-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+    }
+
+    /* ─── TABS ─── */
+    .tab { display: none; animation: fadeUp 0.35s ease both; }
+    .tab.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SECTION HEADER ─── */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .section-head p { color: var(--text-muted); font-size: 0.85rem; }
+
+    .badge-count {
+      background: var(--green-dark);
+      border: 1px solid var(--green-light);
+      color: var(--green-light);
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* ─── QUIZ ─── */
+    .progress-track {
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      margin-bottom: 0.6rem;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-light), var(--gold));
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+
+    .quiz-category {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green-light);
+      background: rgba(36,168,85,0.1);
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-question-text {
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 1.75rem;
+      line-height: 1.5;
+      color: white;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text);
+      text-align: left;
+      transition: all 0.15s;
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.4;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(26,122,60,0.3);
+      border-color: var(--green-light);
+      transform: translateY(-1px);
+    }
+
+    .option-btn.correct {
+      background: rgba(36,168,85,0.2);
+      border-color: var(--green-light);
+      color: #7dffa2;
+    }
+
+    .option-btn.wrong {
+      background: rgba(220,60,60,0.2);
+      border-color: #e05555;
+      color: #ffaaaa;
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .quiz-feedback {
+      margin-top: 1.25rem;
+      padding: 0.9rem 1.1rem;
+      background: rgba(240,180,41,0.08);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      color: rgba(240,180,41,0.9);
+      display: none;
+      line-height: 1.5;
+    }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+    }
+
+    .btn-next {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      font-size: 1rem;
+      padding: 0.65rem 1.75rem;
+      background: var(--green-dark);
+      color: var(--gold);
+      border: 1px solid var(--gold-dark);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: none;
+    }
+
+    .btn-next:hover { background: var(--green); border-color: var(--gold); }
+
+    /* Score */
+    .score-screen {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .score-ring {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: conic-gradient(var(--gold) 0deg, var(--gold) calc(var(--pct) * 3.6deg), rgba(255,255,255,0.08) calc(var(--pct) * 3.6deg));
+      margin: 0 auto 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .score-ring::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      background: var(--surface);
+      border-radius: 50%;
+    }
+
+    .score-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      position: relative;
+      z-index: 1;
+    }
+
+    .score-label { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.5rem; }
+    .score-msg { font-size: 1.2rem; font-weight: 500; margin-bottom: 2rem; }
+
+    /* ─── SONDAGE ─── */
+    .polls-grid { display: grid; gap: 1.5rem; }
+
+    .poll-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+
+    .poll-q {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      color: white;
+    }
+
+    .poll-options { display: flex; flex-direction: column; gap: 10px; }
+
+    .poll-opt {
+      position: relative;
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      border-radius: 9px;
+      padding: 0.85rem 1.1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text);
+      text-align: left;
+      transition: all 0.15s;
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden;
+    }
+
+    .poll-opt:hover:not(.voted) { border-color: var(--green-light); }
+
+    .poll-bar {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: rgba(26,122,60,0.28);
+      transition: width 0.7s cubic-bezier(.25,.8,.25,1);
+      width: 0;
+      border-radius: 9px;
+    }
+
+    .poll-opt.my-vote .poll-bar { background: rgba(240,180,41,0.2); }
+    .poll-opt.my-vote { border-color: var(--gold-dark); }
+
+    .poll-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .poll-pct {
+      font-weight: 500;
+      color: var(--gold);
+      font-size: 0.85rem;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    .poll-votes-total {
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-align: right;
+    }
+
+    /* ─── CONNAISSANCE ─── */
+    .know-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 2.5rem;
+    }
+
+    .know-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .know-card:hover { border-color: var(--green-light); transform: translateY(-2px); }
+    .know-card.open { border-color: var(--gold-dark); background: rgba(240,180,41,0.04); }
+
+    .know-icon-wrap {
+      width: 44px;
+      height: 44px;
+      background: rgba(26,122,60,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .know-tags { margin-bottom: 0.6rem; }
+
+    .tag {
+      display: inline-block;
+      background: rgba(240,180,41,0.12);
+      color: var(--gold);
+      border: 1px solid rgba(240,180,41,0.2);
+      border-radius: 4px;
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .know-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 1.5px;
+      color: white;
+      margin-bottom: 0.4rem;
+    }
+
+    .know-summary { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+    .know-expand {
+      background: rgba(240,180,41,0.07);
+      border-top: 1px solid rgba(240,180,41,0.15);
+      margin: 1rem -1.5rem -1.5rem;
+      padding: 1rem 1.5rem;
+      font-size: 0.85rem;
+      line-height: 1.75;
+      color: rgba(232,240,233,0.8);
+      display: none;
+      border-radius: 0 0 13px 13px;
+    }
+
+    .know-card.open .know-expand { display: block; }
+
+    .know-arrow {
+      float: right;
+      color: var(--gold);
+      font-size: 0.85rem;
+      transition: transform 0.25s;
+    }
+
+    .know-card.open .know-arrow { transform: rotate(180deg); }
+
+    /* ─── CLASSEMENT ─── */
+    .ranking-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .ranking-table th {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1.5px;
+      font-size: 0.9rem;
+      color: var(--gold);
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-weight: 400;
+    }
+
+    .ranking-table td {
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .ranking-table tr:last-child td { border-bottom: none; }
+    .ranking-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .rank-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: var(--text-dim);
+    }
+
+    .rank-num.gold { color: #FFD700; }
+    .rank-num.silver { color: #C0C0C0; }
+    .rank-num.bronze { color: #CD7F32; }
+
+    .flag { font-size: 1.2rem; }
+
+    .bar-wrap { width: 120px; }
+
+    .stat-bar {
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      background: var(--green-light);
+      border-radius: 3px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    footer strong { color: var(--gold); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .header-inner { flex-direction: column; gap: 0; padding: 0 1rem; }
+      .logo { padding: 0.75rem 0 0.5rem; }
+      nav { overflow-x: auto; }
+      nav button { padding: 0 1rem; font-size: 0.9rem; }
+      .options-grid { grid-template-columns: 1fr; }
+      .know-grid { grid-template-columns: 1fr; }
+      .hero { padding: 2.5rem 1rem; }
+      .main-wrapper { padding: 1.5rem 1rem 3rem; }
+      .bar-wrap { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-ball">⚽</div>
+      <div>
+        <h1>Football Zone</h1>
+        <p>Quiz · Sondages · Culture</p>
+      </div>
+    </div>
+    <nav id="main-nav">
+      <button class="active" onclick="showTab('quiz')"><span class="nav-icon">🧠</span>Quiz</button>
+      <button onclick="showTab('sondage')"><span class="nav-icon">🗳️</span>Sondage</button>
+      <button onclick="showTab('connaissance')"><span class="nav-icon">📚</span>Connaissances</button>
+      <button onclick="showTab('classement')"><span class="nav-icon">🏆</span>Classement</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="hero-section">
+  <div class="hero-inner">
+    <div class="hero-badge">⚡ Saison 2024–2025</div>
+    <h2>Le <span>Football</span><br>c'est la vie</h2>
+    <p>Teste tes connaissances, donne ton avis et explore la culture du beau jeu.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="showTab('quiz'); scrollToMain()">Lancer le quiz</button>
+      <button class="btn-secondary" onclick="showTab('sondage'); scrollToMain()">Voter maintenant</button>
+    </div>
+  </div>
+</div>
+
+<div class="main-wrapper" id="main-content">
+
+  <!-- ══════════ QUIZ ══════════ -->
+  <div class="tab active" id="tab-quiz">
+    <div class="section-head">
+      <div>
+        <h2>Quiz Football</h2>
+        <p>Réponds correctement pour marquer des points</p>
+      </div>
+      <div id="quiz-badge" class="badge-count">Question 1/10</div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="quiz-progress" style="width:0%"></div>
+    </div>
+    <div class="quiz-meta">
+      <span id="quiz-counter">1 / 10</span>
+      <span id="quiz-score-live">Score : 0</span>
+    </div>
+
+    <div id="quiz-area"></div>
+  </div>
+
+  <!-- ══════════ SONDAGE ══════════ -->
+  <div class="tab" id="tab-sondage">
+    <div class="section-head">
+      <div>
+        <h2>Sondages</h2>
+        <p>Donne ton avis sur les grands débats du foot</p>
+      </div>
+      <div class="badge-count">4 sondages</div>
+    </div>
+    <div class="polls-grid" id="polls-container"></div>
+  </div>
+
+  <!-- ══════════ CONNAISSANCE ══════════ -->
+  <div class="tab" id="tab-connaissance">
+    <div class="section-head">
+      <div>
+        <h2>Culture Football</h2>
+        <p>Clique sur une carte pour en savoir plus</p>
+      </div>
+      <div class="badge-count">6 thèmes</div>
+    </div>
+    <div class="know-grid" id="know-container"></div>
+  </div>
+
+  <!-- ══════════ CLASSEMENT ══════════ -->
+  <div class="tab" id="tab-classement">
+    <div class="section-head">
+      <div>
+        <h2>Classement historique</h2>
+        <p>Meilleurs buteurs & palmarès Coupe du Monde</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem">
+
+      <div>
+        <p style="font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--gold);font-size:1.3rem;margin-bottom:1rem">⚽ Top buteurs historiques</p>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+          <table class="ranking-table">
+            <thead><tr><th>#</th><th>Joueur</th><th>Buts</th><th class="bar-wrap"></th></tr></thead>
+            <tbody id="scorers-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <p style="font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--gold);font-size:1.3rem;margin-bottom:1rem">🏆 Champions du Monde</p>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+          <table class="ranking-table">
+            <thead><tr><th>#</th><th>Pays</th><th>Titres</th><th class="bar-wrap"></th></tr></thead>
+            <tbody id="champions-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--gold);font-size:1.3rem;margin-bottom:1rem">🥇 Palmarès Ballon d'Or (top 8)</p>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <table class="ranking-table">
+        <thead><tr><th>#</th><th>Joueur</th><th>Pays</th><th>Ballons d'Or</th><th class="bar-wrap"></th></tr></thead>
+        <tbody id="ballon-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>⚽ <strong>Football Zone</strong> — Fait avec passion pour les amoureux du beau jeu · 2025</p>
+</footer>
+
+<script>
+  // ═══ UTILS ═══
+  function showTab(id) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('#main-nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    const tabs = ['quiz','sondage','connaissance','classement'];
+    document.querySelectorAll('#main-nav button').forEach((b, i) => {
+      if (tabs[i] === id) b.classList.add('active');
+    });
+  }
+
+  function scrollToMain() {
+    document.getElementById('main-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ═══ QUIZ ═══
+  const questions = [
+    { cat: "Histoire", q: "Dans quelle ville le football fut-il codifié en 1863 ?", opts: ["Londres", "Paris", "Madrid", "Birmingham"], a: 0, info: "La Football Association fut fondée le 26 octobre 1863 à la Freemason's Tavern de Londres." },
+    { cat: "Records", q: "Combien de Ballon d'Or Lionel Messi a-t-il remporté ?", opts: ["7", "8", "6", "9"], a: 1, info: "Messi a remporté son 8e Ballon d'Or en 2023, après le titre mondial 2022 avec l'Argentine." },
+    { cat: "Coupe du Monde", q: "Quelle nation a remporté la Coupe du Monde 2022 au Qatar ?", opts: ["France", "Brésil", "Argentine", "Croatie"], a: 2, info: "L'Argentine a battu la France aux tirs au but (3-3, 4-2) lors d'une finale historique." },
+    { cat: "Ligue des Champions", q: "Quel joueur a inscrit 5 buts en un seul match de Ligue des Champions ?", opts: ["Ronaldo", "Messi", "Benzema", "Lewandowski"], a: 3, info: "Lewandowski réalisa cet exploit face au Shakhtar Donetsk en 2015 avec le Bayern Munich." },
+    { cat: "Records", q: "Quel pays a remporté le plus de Coupes du Monde ?", opts: ["Allemagne", "Italie", "Brésil", "Argentine"], a: 2, info: "Le Brésil est pentacampeão : 1958, 1962, 1970, 1994 et 2002." },
+    { cat: "France", q: "En quelle année le PSG a-t-il été fondé ?", opts: ["1970", "1975", "1968", "1965"], a: 0, info: "Le Paris Saint-Germain FC a été fondé le 12 août 1970, fusionnant deux clubs parisiens." },
+    { cat: "Stades", q: "Quel stade possède la plus grande capacité au monde ?", opts: ["Camp Nou", "Rungrado", "Wembley", "Rose Bowl"], a: 1, info: "Le Rungrado 1st of May Stadium en Corée du Nord peut accueillir plus de 114 000 spectateurs." },
+    { cat: "Clubs", q: "Combien de fois le Real Madrid a-t-il remporté la Ligue des Champions ?", opts: ["12", "14", "15", "13"], a: 2, info: "Le Real Madrid est le club le plus titré de l'histoire de la compétition avec 15 trophées." },
+    { cat: "Règles", q: "Quelle est la durée réglementaire d'un match de football ?", opts: ["80 min", "90 min", "100 min", "120 min"], a: 1, info: "Un match se déroule en deux mi-temps de 45 minutes, auxquelles s'ajoutent les arrêts de jeu." },
+    { cat: "France", q: "Combien de fois l'équipe de France a-t-elle remporté la Coupe du Monde ?", opts: ["1", "2", "3", "4"], a: 1, info: "La France a triomphé en 1998 (à domicile) et en 2018 en Russie." },
+  ];
+
+  let qIndex = 0, score = 0, answered = false;
+
+  function renderQuiz() {
+    const area = document.getElementById('quiz-area');
+    if (qIndex >= questions.length) {
+      const pct = Math.round((score / questions.length) * 100);
+      let msg = pct >= 80 ? "🏆 Fantastique ! Tu es un vrai expert du foot !" :
+                pct >= 60 ? "👍 Bonne performance ! Tu connais ton foot." :
+                pct >= 40 ? "📚 Pas mal, mais il y a encore à apprendre." :
+                "🔄 Le football te réserve encore bien des surprises !";
+      area.innerHTML = `<div class="score-screen">
+        <div class="score-ring" style="--pct:${pct}">
+          <div class="score-num">${score}/${questions.length}</div>
+        </div>
+        <div class="score-label" style="margin-top:0.5rem">${pct}% de réussite</div>
+        <div class="score-msg" style="margin-top:1rem">${msg}</div>
+        <button class="btn-primary" onclick="restartQuiz()">Rejouer le quiz</button>
+      </div>`;
+      document.getElementById('quiz-badge').textContent = 'Terminé !';
+      return;
+    }
+
+    const q = questions[qIndex];
+    const pct = Math.round((qIndex / questions.length) * 100);
+    document.getElementById('quiz-progress').style.width = pct + '%';
+    document.getElementById('quiz-counter').textContent = (qIndex + 1) + ' / ' + questions.length;
+    document.getElementById('quiz-score-live').textContent = 'Score : ' + score;
+    document.getElementById('quiz-badge').textContent = 'Question ' + (qIndex + 1) + '/' + questions.length;
+
+    answered = false;
+    area.innerHTML = `<div class="quiz-card">
+      <div class="quiz-category">${q.cat}</div>
+      <div class="quiz-question-text">${q.q}</div>
+      <div class="options-grid">
+        ${q.opts.map((o, i) => `<button class="option-btn" onclick="selectOpt(${i})">${o}</button>`).join('')}
+      </div>
+      ${q.info ? `<div class="quiz-feedback" id="quiz-feedback">💡 ${q.info}</div>` : ''}
+      <div class="quiz-actions"><button class="btn-next" id="btn-next" onclick="nextQuestion()">Question suivante →</button></div>
+    </div>`;
+  }
+
+  function selectOpt(i) {
+    if (answered) return;
+    answered = true;
+    const q = questions[qIndex];
+    const btns = document.querySelectorAll('.option-btn');
+    btns.forEach((b, idx) => {
+      b.disabled = true;
+      if (idx === q.a) b.classList.add('correct');
+      else if (idx === i) b.classList.add('wrong');
+    });
+    if (i === q.a) score++;
+    const fb = document.getElementById('quiz-feedback');
+    if (fb) fb.style.display = 'block';
+    document.getElementById('btn-next').style.display = 'inline-block';
+  }
+
+  function nextQuestion() { qIndex++; renderQuiz(); }
+
+  function restartQuiz() {
+    qIndex = 0; score = 0; answered = false;
+    renderQuiz();
+  }
+
+  renderQuiz();
+
+  // ═══ SONDAGE ═══
+  const pollsData = [
+    { q: "Qui est le GOAT du football ?", opts: ["Lionel Messi", "Cristiano Ronaldo", "Pelé", "Diego Maradona"], votes: [520, 380, 180, 210] },
+    { q: "Quelle est la meilleure ligue au monde ?", opts: ["Premier League 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "La Liga 🇪🇸", "Bundesliga 🇩🇪", "Serie A 🇮🇹"], votes: [440, 320, 200, 190] },
+    { q: "Quel est le meilleur club de l'histoire ?", opts: ["Real Madrid 🇪🇸", "FC Barcelone 🇪🇸", "Bayern Munich 🇩🇪", "Liverpool FC 🏴󠁧󠁢󠁥󠁮󠁧󠁿"], votes: [480, 280, 230, 210] },
+    { q: "Quelle Coupe du Monde était la plus belle ?", opts: ["France 1998", "Brésil 2014", "Russie 2018", "Qatar 2022"], votes: [350, 160, 240, 420] },
+  ];
+
+  let pollVoted = [false, false, false, false];
+
+  function renderPolls() {
+    const container = document.getElementById('polls-container');
+    container.innerHTML = pollsData.map((poll, pi) => {
+      const total = poll.votes.reduce((a,b) => a+b, 0);
+      return `<div class="poll-card">
+        <div class="poll-q">${poll.q}</div>
+        <div class="poll-options" id="poll-opts-${pi}">
+          ${poll.opts.map((opt, oi) => {
+            const pct = Math.round((poll.votes[oi] / total) * 100);
+            return `<button class="poll-opt" onclick="vote(${pi},${oi})">
+              <div class="poll-bar" style="width:0%"></div>
+              <div class="poll-row">
+                <span>${opt}</span>
+                <span class="poll-pct" id="pct-${pi}-${oi}">${pollVoted[pi] ? pct+'%' : ''}</span>
+              </div>
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="poll-votes-total">${total.toLocaleString('fr-FR')} votes au total</div>
+      </div>`;
+    }).join('');
+
+    // Animate bars if already voted
+    pollsData.forEach((poll, pi) => {
+      if (pollVoted[pi]) animatePollBars(pi);
+    });
+  }
+
+  function animatePollBars(pi) {
+    const poll = pollsData[pi];
+    const total = poll.votes.reduce((a,b)=>a+b,0);
+    const opts = document.querySelectorAll(`#poll-opts-${pi} .poll-opt`);
+    opts.forEach((opt, oi) => {
+      const pct = Math.round((poll.votes[oi] / total) * 100);
+      setTimeout(() => opt.querySelector('.poll-bar').style.width = pct + '%', 50);
+      document.getElementById(`pct-${pi}-${oi}`).textContent = pct + '%';
+    });
+  }
+
+  function vote(pi, oi) {
+    if (pollVoted[pi]) return;
+    pollVoted[pi] = true;
+    pollsData[pi].votes[oi]++;
+    const total = pollsData[pi].votes.reduce((a,b)=>a+b,0);
+    const opts = document.querySelectorAll(`#poll-opts-${pi} .poll-opt`);
+    opts.forEach((opt, i) => {
+      opt.classList.add('voted');
+      opt.style.cursor = 'default';
+      if (i === oi) opt.classList.add('my-vote');
+    });
+    animatePollBars(pi);
+  }
+
+  renderPolls();
+
+  // ═══ CONNAISSANCES ═══
+  const knowData = [
+    {
+      icon: "📜",
+      tags: ["Origine", "1863"],
+      title: "Histoire du foot",
+      summary: "Né en Angleterre en 1863 avec la création de la Football Association à Londres.",
+      detail: `Le football moderne naît officiellement le 26 octobre 1863 à la Freemason's Tavern de Londres, où est fondée la Football Association. Avant cela, des variantes du jeu existaient depuis des siècles. La FIFA est fondée à Paris en 1904 pour coordonner le football international. Aujourd'hui, avec plus de 265 millions de pratiquants, c'est le sport le plus populaire au monde.`
+    },
+    {
+      icon: "🏆",
+      tags: ["FIFA", "Mondial"],
+      title: "Coupe du Monde",
+      summary: "La première édition a eu lieu en Uruguay en 1930. Le Brésil en est la nation la plus titrée (5).",
+      detail: `La FIFA Coupe du Monde est organisée tous les 4 ans depuis 1930 (sauf 1942 et 1946 pour cause de guerre). L'Uruguay a remporté la première édition sur son sol. Le Brésil est le seul pays à avoir participé à chaque édition. Les prochains Mondiaux auront lieu en 2026 (États-Unis, Canada, Mexique) et 2030 (centenaire, multi-continents).`
+    },
+    {
+      icon: "📐",
+      tags: ["Règles", "Terrain"],
+      title: "Les règles du jeu",
+      summary: "90 minutes, 11 joueurs par équipe sur un terrain de 105 × 68 mètres.",
+      detail: `Le football se joue en deux mi-temps de 45 minutes, auxquelles s'ajoutent les temps d'arrêt. Chaque équipe aligne 11 joueurs dont un gardien. Le ballon doit avoir une circonférence entre 68 et 70 cm. Le hors-jeu interdit un attaquant d'être plus proche du but que l'avant-dernier défenseur. Le VAR (Video Assistant Referee) est désormais utilisé dans les grandes compétitions pour corriger les erreurs arbitrales.`
+    },
+    {
+      icon: "⭐",
+      tags: ["Récompense", "France Football"],
+      title: "Le Ballon d'Or",
+      summary: "Décerné depuis 1956, Messi en détient 8, Ronaldo 5. Récompense le meilleur joueur.",
+      detail: `Créé en 1956 par le journaliste Gabriel Hanot pour France Football, le Ballon d'Or récompense le meilleur joueur de la saison. Stanley Matthews fut le premier lauréat. Entre 2010 et 2015, il fusionna avec le FIFA World Player Award. Messi domine le palmarès avec 8 trophées, suivi de Ronaldo (5). En 2018, il fut élargi aux joueuses avec le Ballon d'Or Féminin.`
+    },
+    {
+      icon: "🏟️",
+      tags: ["Clubs", "Europe"],
+      title: "Grands clubs européens",
+      summary: "Le Real Madrid domine la Ligue des Champions avec 15 trophées. Barcelone son rival historique.",
+      detail: `Le Real Madrid est le club le plus titré d'Europe avec 15 Ligues des Champions. Son rival en El Clásico, le FC Barcelone, en compte 5. En Angleterre, Liverpool (6) et Manchester United (3) se disputent la suprématie historique. En Allemagne, le Bayern Munich règne avec ses 6 titres européens. Le PSG tente de s'imposer sur la scène continentale depuis l'arrivée des investisseurs qataris en 2011.`
+    },
+    {
+      icon: "📊",
+      tags: ["Records", "Stats"],
+      title: "Records & statistiques",
+      summary: "Josef Bican : ~805 buts. Ronaldo : meilleur buteur international. 2012 : 91 buts pour Messi.",
+      detail: `Josef Bican détient le record de buts en carrière officielle avec environ 805 réalisations. Cristiano Ronaldo est le meilleur buteur de l'histoire de la Ligue des Champions et en équipes nationales. Lionel Messi a inscrit 91 buts en 2012, record sur une année civile. Le match de foot le plus prolifique en compétition officielle reste une victoire 36-0 de l'AS Adema en Coupe de Madagascar en 2002 (match arrangé).`
+    },
+  ];
+
+  const knowContainer = document.getElementById('know-container');
+  knowContainer.innerHTML = knowData.map((k, i) => `
+    <div class="know-card" id="kc${i}" onclick="toggleKnow(${i})">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div class="know-icon-wrap">${k.icon}</div>
+        <span class="know-arrow">▼</span>
+      </div>
+      <div class="know-tags">${k.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <div class="know-title">${k.title}</div>
+      <div class="know-summary">${k.summary}</div>
+      <div class="know-expand">${k.detail}</div>
+    </div>
+  `).join('');
+
+  function toggleKnow(i) {
+    document.getElementById('kc' + i).classList.toggle('open');
+  }
+
+  // ═══ CLASSEMENT ═══
+  const scorers = [
+    { name: "Josef Bican", country: "🇨🇿", goals: 805 },
+    { name: "Ronaldo", country: "🇵🇹", goals: 900 },
+    { name: "Lionel Messi", country: "🇦🇷", goals: 841 },
+    { name: "Pelé", country: "🇧🇷", goals: 767 },
+    { name: "Romario", country: "🇧🇷", goals: 772 },
+    { name: "Ferenc Puskás", country: "🇭🇺", goals: 729 },
+    { name: "Gerd Müller", country: "🇩🇪", goals: 735 },
+    { name: "Eusébio", country: "🇵🇹", goals: 733 },
+  ];
+
+  const worldChamps = [
+    { country: "🇧🇷 Brésil", titles: 5 },
+    { country: "🇩🇪 Allemagne", titles: 4 },
+    { country: "🇮🇹 Italie", titles: 4 },
+    { country: "🇦🇷 Argentine", titles: 3 },
+    { country: "🇫🇷 France", titles: 2 },
+    { country: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Angleterre", titles: 1 },
+    { country: "🇪🇸 Espagne", titles: 1 },
+    { country: "🇺🇾 Uruguay", titles: 2 },
+  ];
+
+  const ballonDors = [
+    { name: "Lionel Messi", country: "🇦🇷", bds: 8 },
+    { name: "Cristiano Ronaldo", country: "🇵🇹", bds: 5 },
+    { name: "Johan Cruyff", country: "🇳🇱", bds: 3 },
+    { name: "Michel Platini", country: "🇫🇷", bds: 3 },
+    { name: "Marco van Basten", country: "🇳🇱", bds: 3 },
+    { name: "Ronaldo Nazario", country: "🇧🇷", bds: 2 },
+    { name: "Zinedine Zidane", country: "🇫🇷", bds: 1 },
+    { name: "Karim Benzema", country: "🇫🇷", bds: 1 },
+  ];
+
+  const rankClasses = ['gold','silver','bronze'];
+
+  const maxGoals = Math.max(...scorers.map(s => s.goals));
+  document.getElementById('scorers-table').innerHTML = scorers.map((s, i) => `
+    <tr>
+      <td><span class="rank-num ${rankClasses[i] || ''}">${i + 1}</span></td>
+      <td>${s.country} ${s.name}</td>
+      <td><strong>${s.goals.toLocaleString('fr-FR')}</strong></td>
+      <td class="bar-wrap"><div class="stat-bar"><div class="stat-bar-fill" style="width:${Math.round(s.goals/maxGoals*100)}%"></div></div></td>
+    </tr>
+  `).join('');
+
+  const maxTitles = Math.max(...worldChamps.map(c => c.titles));
+  document.getElementById('champions-table').innerHTML = worldChamps.map((c, i) => `
+    <tr>
+      <td><span class="rank-num ${rankClasses[i] || ''}">${i + 1}</span></td>
+      <td>${c.country}</td>
+      <td><strong>${c.titles}</strong></td>
+      <td class="bar-wrap"><div class="stat-bar"><div class="stat-bar-fill" style="width:${Math.round(c.titles/maxTitles*100)}%"></div></div></td>
+    </tr>
+  `).join('');
+
+  const maxBD = Math.max(...ballonDors.map(b => b.bds));
+  document.getElementById('ballon-table').innerHTML = ballonDors.map((b, i) => `
+    <tr>
+      <td><span class="rank-num ${rankClasses[i] || ''}">${i + 1}</span></td>
+      <td>${b.name}</td>
+      <td>${b.country}</td>
+      <td><strong>${b.bds} ×</strong></td>
+      <td class="bar-wrap"><div class="stat-bar"><div class="stat-bar-fill" style="width:${Math.round(b.bds/maxBD*100)}%"></div></div></td>
+    </tr>
+  `).join('');
+</script>
+</body>
+</html>
